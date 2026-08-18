@@ -17,23 +17,23 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://johnsonrich.com"),
   title: "JohnsonRich & Co. | Capital Intelligence Company",
   description:
-    "Replace financial guesswork with clearer thinking about your money, capital markets, and the forces shaping tomorrow’s economy.",
+    "We help people understand money, markets, and the forces shaping capital so they can make smarter decisions about wealth creation.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "JohnsonRich & Co. Ltd.",
+    siteName: "JohnsonRich & Co.",
     title: "JohnsonRich & Co. | Capital Intelligence Company",
     description:
-      "Think more clearly about your money, the markets, and where value is moving in a changing economy.",
+      "Capital intelligence for a changing economy.",
     images: [
       {
         url: "/og.png",
-        width: 1729,
-        height: 910,
-        alt: "JohnsonRich & Co. Ltd. — Capital intelligence for a changing economy.",
+        width: 1200,
+        height: 630,
+        alt: "JohnsonRich & Co. — CAPITAL INTELLIGENCE COMPANY — Capital intelligence for a changing economy.",
       },
     ],
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "JohnsonRich & Co. | Capital Intelligence Company",
     description:
-      "Think more clearly about your money, the markets, and where value is moving in a changing economy.",
+      "Capital intelligence for a changing economy.",
     images: ["/og.png"],
   },
   robots: {

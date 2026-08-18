@@ -14,7 +14,6 @@ export function Header() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    firstLinkRef.current?.focus();
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -39,15 +38,23 @@ export function Header() {
 
   const closeMenu = () => setIsOpen(false);
 
+  const toggleMenu = () => {
+    const willOpen = !isOpen;
+    setIsOpen(willOpen);
+    if (willOpen) {
+      window.setTimeout(() => firstLinkRef.current?.focus(), 200);
+    }
+  };
+
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#top" aria-label="JohnsonRich & Co. Ltd. home">
+        <a className="brand" href="#top">
           <Image
-            src="/images/johnsonrich-logo.jpg"
-            alt="JohnsonRich & Co. Ltd."
-            width={1280}
-            height={585}
+            src="/images/johnsonrich-logo-black.png"
+            alt="JohnsonRich & Co."
+            width={594}
+            height={263}
             priority
           />
         </a>
@@ -66,7 +73,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Join Free Channel <span aria-hidden="true">↗</span>
+            START FREE
           </a>
         </nav>
 
@@ -77,7 +84,7 @@ export function Header() {
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
           aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setIsOpen((open) => !open)}
+          onClick={toggleMenu}
         >
           <span aria-hidden="true" />
           <span aria-hidden="true" />
@@ -99,8 +106,7 @@ export function Header() {
                   tabIndex={isOpen ? 0 : -1}
                   onClick={closeMenu}
                 >
-                  <span>{item.label}</span>
-                  <span aria-hidden="true">0{index + 1}</span>
+                  {item.label}
                 </a>
               </li>
             ))}
@@ -113,7 +119,7 @@ export function Header() {
             tabIndex={isOpen ? 0 : -1}
             onClick={closeMenu}
           >
-            Join Free Channel <span aria-hidden="true">↗</span>
+            START FREE
           </a>
         </nav>
       </div>

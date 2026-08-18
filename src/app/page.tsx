@@ -1,97 +1,43 @@
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import {
-  aiCapitalSubjects,
-  capitalMarketAreas,
-  domains,
+  AI_CAPITAL_STRATEGY_URL,
+  FINANCIAL_REWIRING_URL,
   footerDomainLinks,
   SITE_URL,
   socialLinks,
+  STOCK_MARKET_MASTERY_URL,
   WHATSAPP_CHANNEL_URL,
 } from "@/data/site";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "JohnsonRich & Co. Ltd.",
+  name: "JohnsonRich & Co.",
+  legalName: "JohnsonRich & Co. Ltd.",
   url: SITE_URL,
-  logo: `${SITE_URL}/images/johnsonrich-logo.jpg`,
+  logo: `${SITE_URL}/images/johnsonrich-logo-black.png`,
   description:
-    "A capital intelligence company helping people think clearly about money, markets, and the forces shaping tomorrow’s economy.",
+    "We help people understand money, markets, and the forces shaping capital so they can make smarter decisions about wealth creation.",
   email: "johnsonrichandco@gmail.com",
   sameAs: socialLinks.flatMap((link) => (link.href ? [link.href] : [])),
 };
 
-type SectionIntroProps = {
-  label: string;
-  title: string;
-  description?: string | readonly string[];
-  light?: boolean;
-};
+const capitalMarketAreas = [
+  "— Stock market foundations",
+  "— Investing vs. speculation",
+  "— Company and sector analysis",
+  "— Portfolio thinking and risk management",
+] as const;
 
-function SectionIntro({ label, title, description, light }: SectionIntroProps) {
-  const paragraphs =
-    typeof description === "string" ? [description] : description;
-
-  return (
-    <div className={`section-intro ${light ? "section-intro-light" : ""}`}>
-      <p className="eyebrow">{label}</p>
-      <h2>{title}</h2>
-      {paragraphs ? (
-        <div className="section-description">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-type ProgrammeFeatureProps = {
-  label: string;
-  name: string;
-  title: string;
-  description: readonly string[];
-  cta: string;
-  href: string;
-  inverted?: boolean;
-};
-
-function ProgrammeFeature({
-  label,
-  name,
-  title,
-  description,
-  cta,
-  href,
-  inverted,
-}: ProgrammeFeatureProps) {
-  return (
-    <article className={`programme ${inverted ? "programme-inverted" : ""}`}>
-      <div>
-        <p className="programme-label">{label}</p>
-        <p className="programme-name">{name}</p>
-        <h3>{title}</h3>
-      </div>
-      <div className="programme-copy">
-        <div className="programme-description">
-          {description.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        <a
-          className={`button ${inverted ? "button-light" : "button-dark"}`}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {cta} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </article>
-  );
-}
+const aiCapitalSubjects = [
+  "— The AI stack and where economic value is forming",
+  "— How AI is reshaping industries and business models",
+  "— Capital cycles applied to the AI economy",
+  "— Sector and moat analysis for AI-driven businesses",
+  "— Valuation and portfolio construction in an AI-shaped market",
+  "— Institutional and business applications of AI capital thinking",
+] as const;
 
 export default function Home() {
   return (
@@ -100,344 +46,260 @@ export default function Home() {
         Skip to main content
       </a>
       <Header />
+
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-heading">
-          <div className="page-shell hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">Money. Markets. The Future of Capital.</p>
-              <h1 id="hero-heading">
-                Your financial future should not be left to guesswork.
-              </h1>
-              <div className="hero-supporting-copy">
-                <p>
-                  Every day, you make decisions about earning, spending,
-                  investing, and preparing for what is ahead. But most people
-                  were never taught how money really works, how markets create
-                  wealth, or how technology is changing where opportunity lives.
-                </p>
-                <p>
-                  JohnsonRich & Co. helps you replace confusion with clarity—and
-                  turn that clarity into wiser financial decisions.
-                </p>
-              </div>
-              <div className="hero-actions">
-                <a className="button button-dark" href="#domains">
-                  Explore Your Next Step <span aria-hidden="true">↓</span>
-                </a>
-                <a
-                  className="text-link"
-                  href={WHATSAPP_CHANNEL_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Join the Free Channel <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+          <div className="page-shell hero-layout">
+            <div className="hero-rule" aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </div>
-
-            <figure className="hero-portrait">
-              <div className="portrait-frame">
-                <Image
-                  src="/images/founder-johnson-rich.webp"
-                  alt="Johnson Rich, founder of JohnsonRich & Co. Ltd."
-                  fill
-                  priority
-                  sizes="(max-width: 767px) 92vw, (max-width: 1100px) 43vw, 500px"
-                />
+            <div className="hero-copy" data-reveal>
+              <p className="eyebrow">CAPITAL INTELLIGENCE COMPANY</p>
+              <h1 id="hero-heading">Capital intelligence for a changing economy.</h1>
+              <div className="hero-description">
+                <p>
+                  We help people understand money, markets, and the forces shaping
+                  capital so they can make smarter decisions about wealth creation.
+                </p>
+                <p>
+                  We do this through financial intelligence, capital markets, and
+                  the economics of AI.
+                </p>
               </div>
-              <figcaption>
-                <p>Johnson Rich</p>
-                <p>Founder</p>
-              </figcaption>
-            </figure>
+              <a className="hero-link" href="#domains">
+                EXPLORE OUR DOMAINS
+              </a>
+            </div>
           </div>
-          <ul className="page-shell hero-index" aria-label="Areas of focus">
-            <li>Money</li>
-            <li>Markets</li>
-            <li>Future of capital</li>
-          </ul>
         </section>
 
         <section className="framework section-dark" id="framework">
-          <div className="page-shell framework-grid">
-            <SectionIntro
-              light
-              label="The Capital Operating System"
-              title="You don’t need more financial noise. You need a better way to think."
-              description={[
-                "Before the stock tip, the investment app, or the next big opportunity comes something deeper: the way you understand money.",
-                "The Capital Operating System connects the three questions behind every meaningful financial decision.",
-              ]}
-            />
+          <div className="page-shell framework-layout">
+            <div className="framework-heading" data-reveal>
+              <p className="eyebrow">CAPITAL OPERATING SYSTEM™</p>
+              <h2>
+                One framework connecting how we think about money, markets, and
+                the future of capital.
+              </h2>
+            </div>
             <ol className="framework-steps">
-              <li>
-                <span>01</span>
-                <div>
-                  <h3>Understand your money</h3>
-                  <p>
-                    Recognise the beliefs, habits, and decisions shaping what you
-                    earn, keep, and build.
-                  </p>
-                </div>
+              <li data-reveal>
+                <span className="framework-number">01</span>
+                <span>First, understand how money works.</span>
               </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <h3>Understand the market</h3>
-                  <p>
-                    Learn how businesses, markets, risk, and capital work before
-                    putting your money to work.
-                  </p>
-                </div>
+              <li data-reveal>
+                <span className="framework-number">02</span>
+                <span>Then understand how markets work.</span>
               </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <h3>Understand what is changing</h3>
-                  <p>
-                    See how technology, AI, and economic change are reshaping
-                    industries and creating new forms of value.
-                  </p>
-                </div>
+              <li data-reveal>
+                <span className="framework-number">03</span>
+                <span>Then understand where capital is going.</span>
               </li>
             </ol>
           </div>
         </section>
 
-        <section className="founder section-pad" id="founder">
-          <div className="page-shell founder-grid">
-            <div className="founder-heading">
-              <p className="eyebrow">The Founder</p>
-              <h2>Helping people think clearly before they act financially.</h2>
-            </div>
-            <div className="founder-copy">
-              <p className="founder-lead">
-                Johnson Rich believes that lasting wealth is built through
-                ownership, control, and scalability—but it begins with the
-                ability to see clearly.
-              </p>
-              <p>
-                Many financial outcomes are shaped long before an investment is
-                made. They begin with the beliefs people hold about money, the
-                habits they repeat, and the opportunities they have learned to
-                recognise or overlook.
-              </p>
-              <p>
-                This is the thinking behind the Capital Operating System: a
-                framework created to help people examine those patterns,
-                understand how capital works, and make decisions for themselves.
-              </p>
-              <p>
-                Through JohnsonRich & Co., Johnson is helping people move beyond
-                financial noise and approach money, markets, and the future with
-                greater clarity.
-              </p>
-              <p className="founder-signoff">Johnson Rich — Founder</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="domains-overview" id="domains">
-          <div className="page-shell">
-            <SectionIntro
-              label="Where Do You Need Clarity?"
-              title="Start with the question in front of you."
-              description={[
-                "You may be trying to change the way you handle money. You may want to understand the stock market without blindly following tips. Or you may be wondering how AI will change your industry and where tomorrow’s value will be created.",
-                "Whatever your starting point, you need more than information. You need a framework you can use.",
-              ]}
-            />
-            <div className="domain-grid">
-              {domains.map((domain) => (
-                <a className="domain-card" href={domain.href} key={domain.href}>
-                  <span className="domain-number">{domain.number}</span>
-                  <div>
-                    <h3>{domain.title}</h3>
-                    <p>{domain.summary}</p>
-                  </div>
-                  <span className="domain-arrow" aria-hidden="true">
-                    ↘
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="domain-detail financial-detail" id="financial-intelligence">
-          <div className="page-shell">
-            <div className="domain-heading-row">
-              <SectionIntro
-                label="Domain 01"
-                title="Make better money decisions from the inside out."
-                description={[
-                  "Your financial choices are not shaped by numbers alone. Your habits, beliefs, experiences, and expectations also influence what you earn, keep, spend, and build.",
-                  "Financial Intelligence helps you recognise those patterns so you can approach money with greater clarity, discipline, and intention.",
-                ]}
+        <section className="founder" id="founder" aria-labelledby="founder-name">
+          <div className="page-shell founder-layout">
+            <figure className="founder-portrait" data-reveal>
+              <Image
+                src="/images/founder-johnson-rich.webp"
+                alt="Johnson Rich"
+                fill
+                sizes="(max-width: 820px) calc(100vw - 2.5rem), (max-width: 1200px) 42vw, 500px"
               />
-            </div>
-            <div className="offering-grid">
-              <ProgrammeFeature
-                label="Start Free"
-                name="Free WhatsApp Channel"
-                title="Begin with practical financial insight."
-                description={[
-                  "Join the free JohnsonRich & Co. WhatsApp Channel for clear lessons and ongoing insights about money, financial behaviour, and better decision-making.",
-                  "There is no fee and no commitment. Just a practical place to begin thinking differently about money.",
-                ]}
-                cta="Join the Free Channel"
-                href={WHATSAPP_CHANNEL_URL}
-              />
-              <ProgrammeFeature
-                inverted
-                label="Go Deeper"
-                name="Financial Rewiring Mentorship"
-                title="Work through the patterns behind your decisions."
-                description={[
-                  "If you need more direct guidance, Financial Rewiring Mentorship gives you a structured environment to examine your financial behaviour and apply the frameworks taught across JohnsonRich & Co.",
-                  "This is financial education and decision support, not personalised investment advice.",
-                ]}
-                cta="Explore the Mentorship"
-                href="https://wa.link/nz5g8j"
-              />
-            </div>
-          </div>
-        </section>
-
-        <section className="domain-detail markets-detail" id="capital-markets">
-          <div className="page-shell">
-            <div className="split-heading">
-              <SectionIntro
-                label="Domain 02"
-                title="Participate with understanding—not guesswork."
-              />
-              <div className="split-description">
+            </figure>
+            <div className="founder-note" data-reveal>
+              <h2 id="founder-name">Johnson Rich</h2>
+              <p className="founder-role">FOUNDER</p>
+              <div className="founder-biography">
                 <p>
-                  The stock market should not feel like a place where you simply
-                  follow tips and hope for the best.
+                  Johnson Rich is building the company around a simple belief:
+                  ownership, control, and scalability are fundamental pathways to
+                  wealth creation. This belief forms the kernel of the Capital
+                  Operating System™, the framework connecting everything
+                  JohnsonRich & Co. teaches.
                 </p>
                 <p>
-                  We teach you how to look beneath price movements, examine the
-                  businesses behind the numbers, think clearly about risk, and
-                  make more informed long-term decisions.
+                  He believes many financial outcomes are shaped by patterns people
+                  develop long before they make investment decisions, and his work
+                  focuses on making those patterns visible.
+                </p>
+                <p>
+                  The company&apos;s mission is to build people who think independently
+                  about money, capital, and the future.
                 </p>
               </div>
             </div>
-
-            <div className="subject-layout">
-              <p className="subject-label">Areas of focus</p>
-              <ol className="subject-list">
-                {capitalMarketAreas.map((area, index) => (
-                  <li key={area}>
-                    <span>0{index + 1}</span>
-                    <p>{area}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <ProgrammeFeature
-              label="Featured Programme"
-              name="Stock Market Mastery"
-              title="Build the knowledge behind better market decisions."
-              description={[
-                "Stock Market Mastery is a structured programme for people who want to understand the market for themselves.",
-                "You will develop practical foundations in stock-market participation, company analysis, risk, and portfolio thinking—so your decisions are guided by knowledge rather than noise.",
-              ]}
-              cta="Explore Stock Market Mastery"
-              href="https://kerdaino.github.io/stock-market-simplified/"
-            />
           </div>
         </section>
 
-        <section className="domain-detail ai-detail section-dark" id="ai-future-of-capital">
+        <section className="domains" id="domains" aria-labelledby="domains-heading">
           <div className="page-shell">
-            <div className="split-heading split-heading-light">
-              <SectionIntro
-                light
-                label="Domain 03"
-                title="See beyond the AI hype to where value is really moving."
-              />
-              <div className="split-description">
-                <p>
-                  AI is not only changing how people work. It is reshaping
-                  industries, business models, competitive advantage, and the
-                  movement of capital.
-                </p>
-                <p>
-                  JohnsonRich & Co. helps you study AI as an economic force—so
-                  you can understand where value is being created, what may be
-                  disrupted, and how the changing economy should influence the
-                  way you think.
-                </p>
+            <h2 className="domains-title" id="domains-heading" data-reveal>
+              THREE DOMAINS. ONE FRAMEWORK.
+            </h2>
+
+            <article className="domain domain-financial" id="financial-intelligence">
+              <div className="domain-intro" data-reveal>
+                <h3>01 · Financial Intelligence</h3>
+                <div className="domain-summary">
+                  <p>
+                    Understand money, financial behaviour, and the principles that
+                    shape better financial decisions.
+                  </p>
+                  <p>Better financial decisions begin before the investment decision.</p>
+                </div>
               </div>
-            </div>
+              <div
+                className="domain-offerings domain-offerings-two"
+                data-reveal
+              >
+                <div className="offering">
+                  <p className="offering-label">START FREE</p>
+                  <a
+                    className="offering-link"
+                    href={WHATSAPP_CHANNEL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    JohnsonRich & Co. WhatsApp Channel
+                  </a>
+                  <p>
+                    Join the JohnsonRich & Co. WhatsApp Channel for ongoing financial
+                    intelligence, education, and insights. No cost, no commitment.
+                  </p>
+                </div>
+                <div className="offering offering-dark">
+                  <a
+                    className="offering-link"
+                    href={FINANCIAL_REWIRING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GO DEEPER — FINANCIAL REWIRING MENTORSHIP
+                  </a>
+                  <p>
+                    For people who want more direct guidance working through their
+                    financial decisions and behaviour, using the frameworks taught
+                    across JohnsonRich & Co.
+                  </p>
+                </div>
+              </div>
+            </article>
 
-            <div className="subject-layout subject-layout-dark">
-              <p className="subject-label">Subjects</p>
-              <ul className="ai-subjects">
-                {aiCapitalSubjects.map((subject, index) => (
-                  <li key={subject}>
-                    <span>0{index + 1}</span>
-                    <p>{subject}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <article className="domain" id="capital-markets">
+              <div className="domain-intro" data-reveal>
+                <h3>02 · Capital Markets</h3>
+                <div className="domain-summary">
+                  <p>
+                    We help you understand how capital markets work and develop the
+                    knowledge and frameworks needed to participate intelligently.
+                  </p>
+                </div>
+              </div>
+              <div className="domain-body" data-reveal>
+                <div className="coverage">
+                  <p className="coverage-label">What we cover:</p>
+                  <ul>
+                    {capitalMarketAreas.map((area) => (
+                      <li key={area}>{area}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="offering programme-offering">
+                  <a
+                    className="offering-link"
+                    href={STOCK_MARKET_MASTERY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    STOCK MARKET MASTERY
+                  </a>
+                  <p>
+                    A structured program for building practical understanding of the
+                    stock market, company analysis, risk, and portfolio thinking.
+                  </p>
+                </div>
+              </div>
+            </article>
 
-            <ProgrammeFeature
-              inverted
-              label="Featured Programme"
-              name="AI Capital Strategy"
-              title="Learn how to think about AI through the lens of capital."
-              description={[
-                "AI Capital Strategy is for people who want to move beyond using AI tools and understand the businesses, industries, and economic forces behind them.",
-                "The programme applies capital thinking to sector analysis, competitive advantage, valuation, and portfolio construction.",
-              ]}
-              cta="Explore AI Capital Strategy"
-              href="https://wa.link/8lcrc6"
-            />
+            <article className="domain domain-ai section-dark" id="ai-future-of-capital">
+              <div className="domain-intro" data-reveal>
+                <h3>03 · AI & Future of Capital</h3>
+                <div className="domain-summary">
+                  <p>
+                    We help you understand the economics of AI — not as a tool, but as
+                    an economic force reshaping how capital moves, where value is
+                    created, and how industries compete.
+                  </p>
+                </div>
+              </div>
+              <div className="domain-body" data-reveal>
+                <div className="coverage">
+                  <p className="coverage-label">What we cover:</p>
+                  <ul>
+                    {aiCapitalSubjects.map((subject) => (
+                      <li key={subject}>{subject}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="offering programme-offering offering-light">
+                  <a
+                    className="offering-link"
+                    href={AI_CAPITAL_STRATEGY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AI CAPITAL STRATEGY
+                  </a>
+                  <p>
+                    An advanced program for people who want to understand where AI is
+                    creating economic value and apply capital thinking to sector
+                    analysis, moat analysis, valuation, and portfolio construction.
+                  </p>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section className="community" id="community">
-          <div className="page-shell community-grid">
-            <p className="eyebrow">Join the Community</p>
-            <div>
-              <h2>You don’t have to navigate the changing economy alone.</h2>
+        <section className="community" id="community" aria-labelledby="community-heading">
+          <div className="page-shell community-layout">
+            <p className="eyebrow" data-reveal>
+              COMMUNITY
+            </p>
+            <div data-reveal>
+              <h2 id="community-heading">Learn. Think. Invest. Build.</h2>
               <p>
-                Join the free JohnsonRich & Co. WhatsApp Channel for ongoing
-                lessons on money, capital markets, and the forces shaping
-                tomorrow’s economy.
-              </p>
-              <p>
-                Come to learn, think more clearly, and make your next decision
-                from a place of understanding.
+                Join the{" "}
+                <a
+                  href={WHATSAPP_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  JohnsonRich & Co. WhatsApp Channel
+                </a>{" "}
+                for ongoing financial intelligence, capital-market education, and
+                insights on the changing economy. Free to join.
               </p>
             </div>
-            <a
-              className="button button-dark"
-              href={WHATSAPP_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Join the Free WhatsApp Channel <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </section>
       </main>
 
       <footer className="footer">
         <div className="page-shell">
-          <div className="footer-top">
+          <div className="footer-top" data-reveal>
             <a className="footer-brand" href="#top">
-              <span>JohnsonRich</span>
-              <span>& Co. Ltd.</span>
+              JohnsonRich & Co.
             </a>
             <nav className="footer-columns" aria-label="Footer navigation">
               <section aria-labelledby="footer-domains-heading">
                 <h2 id="footer-domains-heading">Domains</h2>
-                <ul aria-labelledby="footer-domains-heading">
+                <ul>
                   {footerDomainLinks.map((link) => (
                     <li key={link.href}>
                       <a href={link.href}>{link.label}</a>
@@ -447,24 +309,27 @@ export default function Home() {
               </section>
               <section aria-labelledby="footer-connect-heading">
                 <h2 id="footer-connect-heading">Connect</h2>
-                <ul aria-labelledby="footer-connect-heading">
+                <ul>
                   <li>
                     <a
                       href={WHATSAPP_CHANNEL_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      WhatsApp Channel <span aria-hidden="true">↗</span>
+                      JohnsonRich & Co. WhatsApp Channel
                     </a>
                   </li>
                   <li>
-                    <a href="mailto:johnsonrichandco@gmail.com">Email</a>
+                    Email:{" "}
+                    <a href="mailto:johnsonrichandco@gmail.com">
+                      johnsonrichandco@gmail.com
+                    </a>
                   </li>
                 </ul>
               </section>
               <section aria-labelledby="footer-follow-heading">
                 <h2 id="footer-follow-heading">Follow</h2>
-                <ul aria-labelledby="footer-follow-heading">
+                <ul>
                   {socialLinks.map((link) => (
                     <li key={link.label}>
                       {link.href ? (
@@ -473,7 +338,7 @@ export default function Home() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          {link.label} <span aria-hidden="true">↗</span>
+                          {link.label}
                         </a>
                       ) : (
                         <p className="coming-soon">
@@ -488,24 +353,22 @@ export default function Home() {
             </nav>
           </div>
 
-          <p className="footer-disclaimer">
-            JohnsonRich & Co. teaches decision frameworks and financial education,
-            not personalized investment advice.
-          </p>
+          <div className="footer-business-copy" data-reveal>
+            <p className="footer-framework">Powered by the Capital Operating System.</p>
+            <p>
+              JohnsonRich & Co. teaches decision frameworks and financial education,
+              not personalized investment advice. © 2026 JohnsonRich & Co. Ltd.
+            </p>
+          </div>
 
-          <div className="footer-bottom">
-            <p>© 2026 JohnsonRich & Co. Ltd.</p>
-            <div className="footer-notes">
-              <p>Built on the Capital Operating System™.</p>
-              <a
-                href="https://www.kdevglobal.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit the KD Global website"
-              >
-                Website powered by KD Global <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+          <div className="footer-credit" data-reveal>
+            <a
+              href="https://www.kdevglobal.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Website powered by KD Global ↗
+            </a>
           </div>
         </div>
       </footer>
