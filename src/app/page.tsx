@@ -160,7 +160,7 @@ export default function Home() {
                 <div className="offering">
                   <p className="offering-label">START FREE</p>
                   <a
-                    className="offering-link"
+                    className="offering-link programme-link"
                     href={WHATSAPP_CHANNEL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -354,7 +354,7 @@ export default function Home() {
           </div>
 
           <div className="footer-business-copy" data-reveal>
-            <p className="footer-framework">Powered by the Capital Operating System.</p>
+            <p className="footer-framework">Powered by the Capital Operating System™️.</p>
             <p>
               JohnsonRich & Co. teaches decision frameworks and financial education,
               not personalized investment advice. © 2026 JohnsonRich & Co. Ltd.
