@@ -174,7 +174,7 @@ export default function Home() {
                 </div>
                 <div className="offering offering-dark">
                   <a
-                    className="offering-link"
+                    className="offering-link programme-link"
                     href={FINANCIAL_REWIRING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -211,7 +211,7 @@ export default function Home() {
                 </div>
                 <div className="offering programme-offering">
                   <a
-                    className="offering-link"
+                    className="offering-link programme-link"
                     href={STOCK_MARKET_MASTERY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -248,7 +248,7 @@ export default function Home() {
                 </div>
                 <div className="offering programme-offering offering-light">
                   <a
-                    className="offering-link"
+                    className="offering-link programme-link"
                     href={AI_CAPITAL_STRATEGY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
