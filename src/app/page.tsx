@@ -20,7 +20,7 @@ const organizationJsonLd = {
   description:
     "We help people understand money, markets, and the forces shaping capital so they can make smarter decisions about wealth creation.",
   email: "johnsonrichandco@gmail.com",
-  sameAs: socialLinks.flatMap((link) => (link.href ? [link.href] : [])),
+  sameAs: socialLinks.map((link) => link.href),
 };
 
 const capitalMarketAreas = [
@@ -332,20 +332,13 @@ export default function Home() {
                 <ul>
                   {socialLinks.map((link) => (
                     <li key={link.label}>
-                      {link.href ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <p className="coming-soon">
-                          <span>{link.label}</span>
-                          <span>Coming soon</span>
-                        </p>
-                      )}
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label}
+                      </a>
                     </li>
                   ))}
                 </ul>

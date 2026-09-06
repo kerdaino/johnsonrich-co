@@ -26,8 +26,10 @@ export const socialLinks = [
     label: "Facebook",
     href: "https://www.facebook.com/share/14iNjhrMkb8/",
   },
-  { label: "LinkedIn", href: null },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/johnson-rich-455143250" },
+  { label: "Instagram", href: "https://www.instagram.com/_johnsonrich" },
+  { label: "Discord", href: "https://discord.gg/HskFQQu68" },
 ] as const satisfies ReadonlyArray<{
   label: string;
-  href: string | null;
+  href: string;
 }>;
