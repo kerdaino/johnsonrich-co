@@ -51,10 +51,10 @@ export function Header() {
       <div className="header-inner">
         <a className="brand" href="#top">
           <Image
-            src="/images/johnsonrich-logo-black.png"
+            src="/images/johnsonrich-emblem-gold.png"
             alt="JohnsonRich & Co."
-            width={594}
-            height={263}
+            width={544}
+            height={632}
             priority
           />
         </a>

@@ -16,7 +16,7 @@ const organizationJsonLd = {
   name: "JohnsonRich & Co.",
   legalName: "JohnsonRich & Co. Ltd.",
   url: SITE_URL,
-  logo: `${SITE_URL}/images/johnsonrich-logo-black.png`,
+  logo: `${SITE_URL}/images/johnsonrich-lockup-gold.png`,
   description:
     "We help people understand money, markets, and the forces shaping capital so they can make smarter decisions about wealth creation.",
   email: "johnsonrichandco@gmail.com",

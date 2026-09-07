@@ -28,7 +28,7 @@ export const socialLinks = [
   },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/johnson-rich-455143250" },
   { label: "Instagram", href: "https://www.instagram.com/_johnsonrich" },
-  { label: "Discord", href: "https://discord.gg/HskFQQu68" },
+  { label: "Discord", href: "https://discord.gg/KWevKyRXWd" },
 ] as const satisfies ReadonlyArray<{
   label: string;
   href: string;

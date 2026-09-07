@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "./fonts/geist/Geist-Latin-Variable.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: "./fonts/newsreader/Newsreader-Latin-Variable.woff2",
   variable: "--font-newsreader",
-  subsets: ["latin"],
+  weight: "200 800",
+  style: "normal",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
